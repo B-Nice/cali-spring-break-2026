@@ -161,6 +161,17 @@
   .lightbox .stage iframe{width:100%;height:100%;border:0;border-radius:12px;background:#fff}
   @media (max-width:560px){ .gmapbox{aspect-ratio:4/5} }
   td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  .plantabs{background:var(--bg);border-bottom:1px solid var(--line)}
+  .plantabs .wrap{display:flex;gap:8px;padding-top:16px;align-items:flex-end}
+  .tab{font:700 15px -apple-system,Segoe UI,sans-serif;color:var(--muted);background:transparent;border:1px solid var(--line);border-bottom:0;
+    border-radius:12px 12px 0 0;padding:10px 16px;cursor:pointer;text-align:left;margin-bottom:-1px}
+  .tab small{display:block;font-weight:500;font-size:12px;margin-top:2px}
+  .tab[aria-selected="true"]{background:var(--card);color:var(--forest);border-color:var(--line);box-shadow:inset 0 3px 0 var(--forest)}
+  .tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  table.compare td{vertical-align:top}
+  table.compare td:first-child{font-weight:700;white-space:nowrap}
+  .plan nav.days{top:env(safe-area-inset-top,0px)}
 </style>
 </head>
 <body>
@@ -169,21 +180,25 @@
   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Half_Dome_with_Eastern_Yosemite_Valley_(50MP).jpg?width=1280" alt="" loading="lazy" onload="this.classList.add('loaded')">
   <div class="wrap">
     <h1>California Parks Week</h1>
-    <p>Golden Gate to giant sequoias: Muir Woods, Yosemite, Sequoia and Kings Canyon, with the Denver cousins.</p>
+    <p>Golden Gate to giant sequoias with the Denver cousins. Two versions of the plan: the original four-park loop and a simpler Yosemite-focused week.</p>
     <div class="chips">
       <span class="chip">Wed Mar 24 – Wed Mar 31, 2027</span>
       <span class="chip">Two families · 9 travelers</span>
       <span class="chip">Fly into SFO · out of Fresno</span>
-      <span class="chip">~16 hrs driving</span>
+      <span class="chip">Two plans to compare</span>
     </div>
   </div>
 </header>
-
-<nav class="days"><div class="wrap"><a href="#overview">Overview</a><a href="#flights">Flights</a><a href="#d1">Day 1</a><a href="#d2">Day 2</a><a href="#d3">Day 3</a><a href="#d4">Day 4</a><a href="#d5">Day 5</a><a href="#d6">Day 6</a><a href="#d7">Day 7</a><a href="#d8">Day 8</a><a href="#drives">Drive times</a><a href="#spring">Spring notes</a></div></nav>
+<div class="plantabs" role="tablist" aria-label="Trip plans"><div class="wrap">
+  <button type="button" class="tab" role="tab" id="tab-a" aria-controls="plan-a" aria-selected="true">Original plan<small>4 parks · ~16 hrs driving</small></button>
+  <button type="button" class="tab" role="tab" id="tab-b" aria-controls="plan-b" aria-selected="false">Simpler plan<small>2 parks · ~9–10 hrs driving</small></button>
+</div></div>
+<div class="plan" id="plan-a" role="tabpanel" aria-labelledby="tab-a">
+<nav class="days"><div class="wrap"><a href="#a-overview">Overview</a><a href="#a-flights">Flights</a><a href="#a-d1">Day 1</a><a href="#a-d2">Day 2</a><a href="#a-d3">Day 3</a><a href="#a-d4">Day 4</a><a href="#a-d5">Day 5</a><a href="#a-d6">Day 6</a><a href="#a-d7">Day 7</a><a href="#a-d8">Day 8</a><a href="#a-drives">Drive times</a><a href="#a-spring">Spring notes</a></div></nav>
 
 <main class="wrap">
 
-<section id="overview">
+<section id="a-overview">
   <h2>The shape of the week</h2>
   <p class="lede">One-way route, no backtracking: San Francisco, Marin's coast redwoods, Yosemite, then the giant sequoias of Sequoia and Kings Canyon. The dates split the difference between the two spring breaks: AAPS is off Mar 26 – Apr 2, and the Denver cousins are off Mar 20–28. The Ann Arbor kids miss Wed–Thu, Mar 24–25, and the Denver kids miss Mon–Wed, Mar 29–31.</p>
   <div class="glance">
@@ -195,7 +210,7 @@
   <div class="mapbox top"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=San+Francisco+International+Airport&amp;daddr=Muir+Woods+National+Monument+to:Yosemite+Valley+Visitor+Center+to:Mariposa+Grove+of+Giant+Sequoias+to:General+Sherman+Tree+to:General+Grant+Tree+to:Fresno+Yosemite+International+Airport&amp;output=embed" data-title="Whole trip: SFO to Fresno" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=San+Francisco+International+Airport&amp;destination=Fresno+Yosemite+International+Airport&amp;waypoints=Muir%20Woods%20National%20Monument%7CYosemite%20Valley%20Visitor%20Center%7CMariposa%20Grove%20of%20Giant%20Sequoias%7CGeneral%20Sherman%20Tree%7CGeneral%20Grant%20Tree"><iframe class="gmap" src="https://maps.google.com/maps?saddr=San+Francisco+International+Airport&amp;daddr=Muir+Woods+National+Monument+to:Yosemite+Valley+Visitor+Center+to:Mariposa+Grove+of+Giant+Sequoias+to:General+Sherman+Tree+to:General+Grant+Tree+to:Fresno+Yosemite+International+Airport&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Whole trip: SFO to Fresno" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=San+Francisco+International+Airport&amp;destination=Fresno+Yosemite+International+Airport&amp;waypoints=Muir%20Woods%20National%20Monument%7CYosemite%20Valley%20Visitor%20Center%7CMariposa%20Grove%20of%20Giant%20Sequoias%7CGeneral%20Sherman%20Tree%7CGeneral%20Grant%20Tree" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
 </section>
 
-<section id="flights">
+<section id="a-flights">
   <h2>Flights</h2>
   <p class="lede">Lowest fares found on Oct 25, 2026, per person round trip (in to SFO, home from Fresno). Prices move, so check before booking.</p>
   <div class="fam">
@@ -222,7 +237,7 @@
 <section>
   <h2>Day by day</h2>
 
-  <article class="day" id="d1">
+  <article class="day" id="a-d1">
     <div class="photos"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg?width=960" alt="Golden Gate Bridge" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Golden Gate Bridge from Battery East · <a href="https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_view_-_Presidio-whole.jpg?width=960" alt="Presidio of San Francisco" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Aerial view of the Presidio · <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_-_Presidio-whole.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure></div>
     <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=San+Francisco+International+Airport&amp;daddr=Crissy+Field%2C+San+Francisco+to:Golden+Gate+Bridge+Welcome+Center&amp;output=embed" data-title="Day 1: SFO to the Presidio and Golden Gate Bridge" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=San+Francisco+International+Airport&amp;destination=Golden+Gate+Bridge+Welcome+Center&amp;waypoints=Crissy%20Field%2C%20San%20Francisco"><iframe class="gmap" src="https://maps.google.com/maps?saddr=San+Francisco+International+Airport&amp;daddr=Crissy+Field%2C+San+Francisco+to:Golden+Gate+Bridge+Welcome+Center&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 1: SFO to the Presidio and Golden Gate Bridge" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=San+Francisco+International+Airport&amp;destination=Golden+Gate+Bridge+Welcome+Center&amp;waypoints=Crissy%20Field%2C%20San%20Francisco" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
     <div class="body">
@@ -233,7 +248,7 @@
       
     </div>
   </article>
-  <article class="day" id="d2">
+  <article class="day" id="a-d2">
     <div class="photos"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Muir_Woods_National_Monument_(47879029461).jpg?width=960" alt="Muir Woods" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Muir Woods redwoods · <a href="https://commons.wikimedia.org/wiki/File:Muir_Woods_National_Monument_(47879029461).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Marin-headlands-3jul2005.jpg?width=960" alt="Marin Headlands" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Marin Headlands · <a href="https://commons.wikimedia.org/wiki/File:Marin-headlands-3jul2005.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure></div>
     <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=Presidio+of+San+Francisco&amp;daddr=Muir+Woods+National+Monument+to:Mariposa%2C+CA&amp;output=embed" data-title="Day 2: Muir Woods, then to Mariposa" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Presidio+of+San+Francisco&amp;destination=Mariposa%2C+CA&amp;waypoints=Muir%20Woods%20National%20Monument"><iframe class="gmap" src="https://maps.google.com/maps?saddr=Presidio+of+San+Francisco&amp;daddr=Muir+Woods+National+Monument+to:Mariposa%2C+CA&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 2: Muir Woods, then to Mariposa" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Presidio+of+San+Francisco&amp;destination=Mariposa%2C+CA&amp;waypoints=Muir%20Woods%20National%20Monument" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
     <div class="body">
@@ -244,7 +259,7 @@
       
     </div>
   </article>
-  <article class="day" id="d3">
+  <article class="day" id="a-d3">
     <div class="photos"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tunnel_View,_Yosemite_Valley,_Yosemite_NP_-_Diliff.jpg?width=960" alt="Tunnel View" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Tunnel View, Yosemite Valley · <a href="https://commons.wikimedia.org/wiki/File:Tunnel_View,_Yosemite_Valley,_Yosemite_NP_-_Diliff.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yosemite_falls_winter_2010.JPG?width=960" alt="Yosemite Falls" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Yosemite Falls · <a href="https://commons.wikimedia.org/wiki/File:Yosemite_falls_winter_2010.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure></div>
     <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=Mariposa%2C+CA&amp;daddr=Tunnel+View%2C+Yosemite+to:Bridalveil+Fall+Trailhead%2C+Yosemite+to:Lower+Yosemite+Fall+Trailhead+to:Cook%27s+Meadow%2C+Yosemite&amp;output=embed" data-title="Day 3: Yosemite Valley" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Mariposa%2C+CA&amp;destination=Cook%27s+Meadow%2C+Yosemite&amp;waypoints=Tunnel%20View%2C%20Yosemite%7CBridalveil%20Fall%20Trailhead%2C%20Yosemite%7CLower%20Yosemite%20Fall%20Trailhead"><iframe class="gmap" src="https://maps.google.com/maps?saddr=Mariposa%2C+CA&amp;daddr=Tunnel+View%2C+Yosemite+to:Bridalveil+Fall+Trailhead%2C+Yosemite+to:Lower+Yosemite+Fall+Trailhead+to:Cook%27s+Meadow%2C+Yosemite&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 3: Yosemite Valley" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Mariposa%2C+CA&amp;destination=Cook%27s+Meadow%2C+Yosemite&amp;waypoints=Tunnel%20View%2C%20Yosemite%7CBridalveil%20Fall%20Trailhead%2C%20Yosemite%7CLower%20Yosemite%20Fall%20Trailhead" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
     <div class="body">
@@ -255,7 +270,7 @@
       
     </div>
   </article>
-  <article class="day" id="d4">
+  <article class="day" id="a-d4">
     <div class="photos"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grizzly_Giant_in_Yosemite_July_2023.jpg?width=960" alt="Mariposa Grove" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Grizzly Giant, Mariposa Grove · <a href="https://commons.wikimedia.org/wiki/File:Grizzly_Giant_in_Yosemite_July_2023.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bridelveil_Falls_Yosemite.jpg?width=960" alt="Bridalveil Fall" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Bridalveil Fall · <a href="https://commons.wikimedia.org/wiki/File:Bridelveil_Falls_Yosemite.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure></div>
     <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=Yosemite+Valley+Visitor+Center&amp;daddr=Mariposa+Grove+Welcome+Plaza+to:Oakhurst%2C+CA&amp;output=embed" data-title="Day 4: Yosemite Valley to Mariposa Grove and Oakhurst" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Yosemite+Valley+Visitor+Center&amp;destination=Oakhurst%2C+CA&amp;waypoints=Mariposa%20Grove%20Welcome%20Plaza"><iframe class="gmap" src="https://maps.google.com/maps?saddr=Yosemite+Valley+Visitor+Center&amp;daddr=Mariposa+Grove+Welcome+Plaza+to:Oakhurst%2C+CA&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 4: Yosemite Valley to Mariposa Grove and Oakhurst" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Yosemite+Valley+Visitor+Center&amp;destination=Oakhurst%2C+CA&amp;waypoints=Mariposa%20Grove%20Welcome%20Plaza" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
     <div class="body">
@@ -266,7 +281,7 @@
       <div class="swap">Glacier Point Road is usually closed this early. Use the time in the Valley instead.</div>
     </div>
   </article>
-  <article class="day" id="d5">
+  <article class="day" id="a-d5">
     <div class="photos one"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/General_Sherman_1469870071.jpg?width=960" alt="General Sherman Tree" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>General Sherman Tree · <a href="https://commons.wikimedia.org/wiki/File:General_Sherman_1469870071.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure></div>
     <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=Oakhurst%2C+CA&amp;daddr=General+Sherman+Tree+to:Wuksachi+Lodge&amp;output=embed" data-title="Day 5: Oakhurst to Giant Forest" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Oakhurst%2C+CA&amp;destination=Wuksachi+Lodge&amp;waypoints=General%20Sherman%20Tree"><iframe class="gmap" src="https://maps.google.com/maps?saddr=Oakhurst%2C+CA&amp;daddr=General+Sherman+Tree+to:Wuksachi+Lodge&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 5: Oakhurst to Giant Forest" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Oakhurst%2C+CA&amp;destination=Wuksachi+Lodge&amp;waypoints=General%20Sherman%20Tree" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
     <div class="body">
@@ -277,7 +292,7 @@
       <div class="swap">Carry tire chains or check rental rules. Chain controls are common on the Generals Highway in March.</div>
     </div>
   </article>
-  <article class="day" id="d6">
+  <article class="day" id="a-d6">
     <div class="photos one"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moro_Rock-View_from_Potwisha.jpg?width=960" alt="Moro Rock" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Moro Rock · <a href="https://commons.wikimedia.org/wiki/File:Moro_Rock-View_from_Potwisha.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure></div>
     <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=Wuksachi+Lodge&amp;daddr=General+Sherman+Tree+to:Giant+Forest+Museum+to:Moro+Rock+to:Crescent+Meadow%2C+Sequoia+National+Park&amp;output=embed" data-title="Day 6: Around Giant Forest" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Wuksachi+Lodge&amp;destination=Crescent+Meadow%2C+Sequoia+National+Park&amp;waypoints=General%20Sherman%20Tree%7CGiant%20Forest%20Museum%7CMoro%20Rock"><iframe class="gmap" src="https://maps.google.com/maps?saddr=Wuksachi+Lodge&amp;daddr=General+Sherman+Tree+to:Giant+Forest+Museum+to:Moro+Rock+to:Crescent+Meadow%2C+Sequoia+National+Park&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 6: Around Giant Forest" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Wuksachi+Lodge&amp;destination=Crescent+Meadow%2C+Sequoia+National+Park&amp;waypoints=General%20Sherman%20Tree%7CGiant%20Forest%20Museum%7CMoro%20Rock" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
     <div class="body">
@@ -288,7 +303,7 @@
       
     </div>
   </article>
-  <article class="day" id="d7">
+  <article class="day" id="a-d7">
     <div class="photos"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/General_Grant_Tree_Area.jpg?width=960" alt="General Grant Tree" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>General Grant Tree area · <a href="https://commons.wikimedia.org/wiki/File:General_Grant_Tree_Area.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/KingsCanyonNP.JPG?width=960" alt="Kings Canyon National Park" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Kings Canyon · <a href="https://commons.wikimedia.org/wiki/File:KingsCanyonNP.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure></div>
     <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=Giant+Forest+Museum&amp;daddr=General+Grant+Tree+to:Kings+Canyon+Visitor+Center+to:Fresno+Yosemite+International+Airport&amp;output=embed" data-title="Day 7: Grant Grove, then Fresno" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Giant+Forest+Museum&amp;destination=Fresno+Yosemite+International+Airport&amp;waypoints=General%20Grant%20Tree%7CKings%20Canyon%20Visitor%20Center"><iframe class="gmap" src="https://maps.google.com/maps?saddr=Giant+Forest+Museum&amp;daddr=General+Grant+Tree+to:Kings+Canyon+Visitor+Center+to:Fresno+Yosemite+International+Airport&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 7: Grant Grove, then Fresno" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Giant+Forest+Museum&amp;destination=Fresno+Yosemite+International+Airport&amp;waypoints=General%20Grant%20Tree%7CKings%20Canyon%20Visitor%20Center" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
     <div class="body">
@@ -299,7 +314,7 @@
       <div class="swap">Cedar Grove and the canyon road below Grant Grove are normally closed until later in spring.</div>
     </div>
   </article>
-  <article class="day" id="d8">
+  <article class="day" id="a-d8">
     
     <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?q=Fresno+Yosemite+International+Airport&amp;z=13&amp;output=embed" data-title="Day 8: Fresno Yosemite International Airport" data-link="https://www.google.com/maps/search/?api=1&amp;query=Fresno+Yosemite+International+Airport"><iframe class="gmap" src="https://maps.google.com/maps?q=Fresno+Yosemite+International+Airport&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 8: Fresno Yosemite International Airport" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/search/?api=1&amp;query=Fresno+Yosemite+International+Airport" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
     <div class="body">
@@ -312,7 +327,7 @@
   </article>
 </section>
 
-<section id="drives">
+<section id="a-drives">
   <h2>Driving times at a glance</h2>
   <p class="lede">Approximate, without traffic. Park roads run 25 to 45 mph, so add 15 to 20 percent, and more when two cars travel together.</p>
   <div class="tw"><table>
@@ -330,7 +345,7 @@
   </table></div>
 </section>
 
-<section id="spring">
+<section id="a-spring">
   <h2>Late March reality check</h2>
   <div class="grid2">
     <div class="box">
@@ -374,11 +389,243 @@
 
 </main>
 
+</div>
+<div class="plan" id="plan-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+<nav class="days"><div class="wrap"><a href="#b-changes">What changed</a><a href="#b-overview">Overview</a><a href="#b-flights">Flights</a><a href="#b-d1">Day 1</a><a href="#b-d2">Day 2</a><a href="#b-d3">Day 3</a><a href="#b-d4">Day 4</a><a href="#b-d5">Day 5</a><a href="#b-d6">Day 6</a><a href="#b-d7">Day 7</a><a href="#b-d8">Day 8</a><a href="#b-drives">Drive times</a><a href="#b-spring">Spring notes</a></div></nav>
+
+<main class="wrap">
+
+<section id="b-changes">
+  <h2>What changed from the original plan</h2>
+  <p class="lede">Same dates, same flights and both kinds of redwood, with about half the driving. The trip now focuses on San Francisco and Yosemite and drops Sequoia and Kings Canyon.</p>
+  <div class="tw"><table class="compare">
+    <thead><tr><th></th><th>Original plan</th><th>Simpler plan</th></tr></thead>
+    <tbody>
+      <tr><td class="t">Parks</td><td>Muir Woods, Yosemite, Sequoia, Kings Canyon</td><td>Muir Woods and Yosemite</td></tr>
+      <tr><td class="t">Driving</td><td>About 16 hrs</td><td>About 9–10 hrs</td></tr>
+      <tr><td class="t">Long driving days</td><td>Three (Thu ~5 hrs, Easter Sun ~3.5 hrs, Tue ~3 hrs)</td><td>One (Fri ~4–4.5 hrs)</td></tr>
+      <tr><td class="t">Hotels</td><td>Five: SF, Mariposa, Oakhurst, Sequoia, Fresno</td><td>Three: SF, Yosemite Valley, Fish Camp</td></tr>
+      <tr><td class="t">One-night stops</td><td>Three</td><td>None</td></tr>
+      <tr><td class="t">Easter Sunday</td><td>Driving day to Sequoia</td><td>Easy day in the Valley</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="box">
+      <h3>What's different</h3>
+      <ul>
+        <li><b>Sequoia and Kings Canyon are out.</b> That removes the 3-hour drive south, the winding Generals Highway (often with chain controls in March) and the drive back to Fresno.</li>
+        <li><b>Two nights in San Francisco.</b> Muir Woods gets its own relaxed day instead of being squeezed in before a 4-hour drive.</li>
+        <li><b>Stay inside Yosemite Valley</b> for three nights instead of Mariposa, which removes a 2-hour round trip each day. The free shuttle replaces most driving.</li>
+        <li><b>Easier finish at Fish Camp,</b> close to Mariposa Grove, with a pool and a free day before flying home.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>What stays, and the trade-offs</h3>
+      <ul>
+        <li><b>Unchanged:</b> Wed Mar 24 to Wed Mar 31, the same flights into SFO and home from Fresno, Muir Woods, the Valley waterfalls and Mariposa Grove.</li>
+        <li><b>You still see both redwoods:</b> coast redwoods at Muir Woods and giant sequoias at Mariposa Grove.</li>
+        <li><b>You give up</b> the General Sherman Tree, Moro Rock and Grant Grove.</li>
+        <li><b>Earlier last morning:</b> Fish Camp is about 1.25 hrs from the airport, so you leave around 6:15am instead of staying in Fresno.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="b-overview">
+  <h2>The shape of the week</h2>
+  <p class="lede">Three bases, one long drive: two nights in San Francisco, three in Yosemite Valley, two at Fish Camp near Mariposa Grove, then a short drive to Fresno. The dates still split the two spring breaks: the Ann Arbor kids miss Wed–Thu, Mar 24–25, and the Denver kids miss Mon–Wed, Mar 29–31.</p>
+  <div class="glance">
+    <div class="stat"><b>~9–10 hrs</b><span>Total driving, down from about 16</span></div>
+    <div class="stat"><b>3 hotels</b><span>SF (2 nights), Valley (3), Fish Camp (2)</span></div>
+    <div class="stat"><b>Both redwoods</b><span>Coast redwoods day 2, giant sequoias day 6</span></div>
+    <div class="stat"><b>Easter Sun</b><span>A rest day in the Valley; book lodging and brunch early</span></div>
+  </div>
+  <div class="mapbox top"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=San+Francisco+International+Airport&amp;daddr=Muir+Woods+National+Monument+to:Yosemite+Valley+Lodge+to:Mariposa+Grove+Welcome+Plaza+to:Tenaya+Lodge+at+Yosemite+to:Fresno+Yosemite+International+Airport&amp;output=embed" data-title="Whole trip: SFO to Fresno" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=San+Francisco+International+Airport&amp;destination=Fresno+Yosemite+International+Airport&amp;waypoints=Muir%20Woods%20National%20Monument%7CYosemite%20Valley%20Lodge%7CMariposa%20Grove%20Welcome%20Plaza%7CTenaya%20Lodge%20at%20Yosemite"><iframe class="gmap" src="https://maps.google.com/maps?saddr=San+Francisco+International+Airport&amp;daddr=Muir+Woods+National+Monument+to:Yosemite+Valley+Lodge+to:Mariposa+Grove+Welcome+Plaza+to:Tenaya+Lodge+at+Yosemite+to:Fresno+Yosemite+International+Airport&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Whole trip: SFO to Fresno" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=San+Francisco+International+Airport&amp;destination=Fresno+Yosemite+International+Airport&amp;waypoints=Muir%20Woods%20National%20Monument%7CYosemite%20Valley%20Lodge%7CMariposa%20Grove%20Welcome%20Plaza%7CTenaya%20Lodge%20at%20Yosemite" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
+</section>
+
+<section id="b-flights">
+  <h2>Flights</h2>
+  <p class="lede">Unchanged from the original plan: you still fly into SFO and home from Fresno. Lowest fares found on Oct 25, 2026, per person round trip (in to SFO, home from Fresno). Prices move, so check before booking.</p>
+  <div class="fam">
+    <div class="box">
+      <h3>Ann Arbor · Delta <span>$499 × 5 ≈ $2,495</span></h3>
+      <dl class="leg">
+        <dt>Out</dt><dd>Wed Mar 24 · DTW 8:25am → SFO 10:43am, nonstop</dd>
+        <dt>Home</dt><dd>Wed Mar 31 · FAT 9:45am → DTW 7:10pm, via Salt Lake City</dd>
+      </dl>
+      <p class="small">Main Basic fare. Main Classic was about $70–130 more per person and lets you pick seats together. <a href="https://www.kayak.com/flights/DTW-SFO/2027-03-24/FAT-DTW/2027-03-31/5adults?fs=airlines%3DDL&amp;sort=price_a" target="_blank" rel="noopener">See the search</a></p>
+    </div>
+    <div class="box">
+      <h3>Denver · United <span>$428 × 4 ≈ $1,712</span></h3>
+      <dl class="leg">
+        <dt>Out</dt><dd>Wed Mar 24 · DEN 9:35am → SFO 11:25am, nonstop</dd>
+        <dt>Home</dt><dd>Wed Mar 31 · FAT 9:14am → DEN 12:26pm, nonstop</dd>
+      </dl>
+      <p class="small">Basic Economy: no seat choice and no full-size carry-on. Delta from Denver connects both ways for about $448. <a href="https://www.kayak.com/flights/DEN-SFO/2027-03-24/FAT-DEN/2027-03-31/4adults?fs=airlines%3DUA&amp;sort=price_a" target="_blank" rel="noopener">See the search</a></p>
+    </div>
+  </div>
+  <p class="small">Leaving a day earlier (Tue Mar 23 → Tue Mar 30) was about $426 per person on Delta from Detroit.</p>
+</section>
+
+<section>
+  <h2>Day by day</h2>
+
+  <article class="day" id="b-d1">
+    <div class="photos"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg?width=960" alt="Golden Gate Bridge" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Golden Gate Bridge from Battery East · <a href="https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_view_-_Presidio-whole.jpg?width=960" alt="Presidio of San Francisco" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Aerial view of the Presidio · <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_-_Presidio-whole.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure></div>
+    <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=San+Francisco+International+Airport&amp;daddr=Crissy+Field%2C+San+Francisco+to:Golden+Gate+Bridge+Welcome+Center&amp;output=embed" data-title="Day 1: SFO to the Presidio and Golden Gate Bridge" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=San+Francisco+International+Airport&amp;destination=Golden+Gate+Bridge+Welcome+Center&amp;waypoints=Crissy%20Field%2C%20San%20Francisco"><iframe class="gmap" src="https://maps.google.com/maps?saddr=San+Francisco+International+Airport&amp;daddr=Crissy+Field%2C+San+Francisco+to:Golden+Gate+Bridge+Welcome+Center&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 1: SFO to the Presidio and Golden Gate Bridge" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=San+Francisco+International+Airport&amp;destination=Golden+Gate+Bridge+Welcome+Center&amp;waypoints=Crissy%20Field%2C%20San%20Francisco" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
+    <div class="body">
+      <div class="daytag"><span class="num">Day 1</span><span class="date">Wed, Mar 24</span></div>
+      <h3>Arrive in San Francisco</h3>
+      <div class="stops"><div class="stop"><h4>Meet at SFO</h4><div class="meta"><span>Late morning</span><span>Two rental cars</span></div><p>Delta from Detroit lands at 10:43am and United from Denver at 11:25am, so both families can meet at the rental car center before noon. Book two one-way rentals (or a 12-passenger van) that drop off at Fresno.</p></div><div class="stop"><h4>Presidio and Crissy Field</h4><div class="meta"><span>1–2 hrs</span><span>Flat, stroller-friendly</span><span>Free</span></div><p>A wide, flat bayfront promenade of about 1.5 miles to Fort Point, with a beach, grass to run on and the bridge at the far end. Presidio Tunnel Tops has a play area above the roadway.</p></div><div class="stop"><h4>Golden Gate Bridge</h4><div class="meta"><span>30–60 min</span><span>Walkable</span><span>Windy</span></div><p>Walk onto the east-side sidewalk for a taste of the span. Fort Point and Battery East are the classic photo spots. Bring a layer.</p></div></div>
+      <span class="drive">Drive: SFO to SF hotel, about 25 min</span>
+      <div class="swap">Overnight: San Francisco or Marin (night 1 of 2)</div>
+    </div>
+  </article>
+  <article class="day" id="b-d2">
+    <div class="photos"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Muir_Woods_National_Monument_(47879029461).jpg?width=960" alt="Muir Woods" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Muir Woods redwoods · <a href="https://commons.wikimedia.org/wiki/File:Muir_Woods_National_Monument_(47879029461).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Marin-headlands-3jul2005.jpg?width=960" alt="Marin Headlands" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Marin Headlands · <a href="https://commons.wikimedia.org/wiki/File:Marin-headlands-3jul2005.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure></div>
+    <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=Presidio+of+San+Francisco&amp;daddr=Muir+Woods+National+Monument+to:Battery+Spencer%2C+Sausalito+to:Presidio+of+San+Francisco&amp;output=embed" data-title="Day 2: Muir Woods and the Marin Headlands" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Presidio+of+San+Francisco&amp;destination=Presidio+of+San+Francisco&amp;waypoints=Muir%20Woods%20National%20Monument%7CBattery%20Spencer%2C%20Sausalito"><iframe class="gmap" src="https://maps.google.com/maps?saddr=Presidio+of+San+Francisco&amp;daddr=Muir+Woods+National+Monument+to:Battery+Spencer%2C+Sausalito+to:Presidio+of+San+Francisco&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 2: Muir Woods and the Marin Headlands" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Presidio+of+San+Francisco&amp;destination=Presidio+of+San+Francisco&amp;waypoints=Muir%20Woods%20National%20Monument%7CBattery%20Spencer%2C%20Sausalito" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
+    <div class="body">
+      <div class="daytag"><span class="num">Day 2</span><span class="date">Thu, Mar 25</span></div>
+      <h3>Muir Woods, then an easy afternoon</h3>
+      <div class="stops"><div class="stop"><h4>Muir Woods National Monument</h4><div class="meta"><span>2–3 hrs</span><span>0.5–2 mi loops</span><span>Reservations required</span></div><p>Old-growth coast redwoods, some more than 250 feet tall, along a flat boardwalk beside Redwood Creek. The main loop via Cathedral Grove is about 2 miles. Reserve parking or the shuttle ahead and download the reservation, since cell service inside is poor. With no long drive after, there is no need to rush.</p></div><div class="stop"><h4>Marin Headlands</h4><div class="meta"><span>45–60 min</span><span>Roadside views</span></div><p>On the way back, stop at Battery Spencer for the classic view down onto the Golden Gate Bridge, a short walk from the road.</p></div><div class="stop"><h4>Afternoon, pick one</h4><div class="meta"><span>Flexible</span></div><p>Stroll the Sausalito waterfront, spend a few hours at the Exploratorium hands-on science museum on Pier 15, or just rest at the hotel before the drive tomorrow.</p></div></div>
+      <span class="drive">Drive: about 40 min each way to Muir Woods</span>
+      <div class="swap">Overnight: Same hotel (night 2 of 2)</div>
+    </div>
+  </article>
+  <article class="day" id="b-d3">
+    <div class="photos"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tunnel_View,_Yosemite_Valley,_Yosemite_NP_-_Diliff.jpg?width=960" alt="Tunnel View" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Tunnel View, Yosemite Valley · <a href="https://commons.wikimedia.org/wiki/File:Tunnel_View,_Yosemite_Valley,_Yosemite_NP_-_Diliff.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bridelveil_Falls_Yosemite.jpg?width=960" alt="Bridalveil Fall" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Bridalveil Fall · <a href="https://commons.wikimedia.org/wiki/File:Bridelveil_Falls_Yosemite.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure></div>
+    <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=San+Francisco%2C+CA&amp;daddr=Tunnel+View%2C+Yosemite+to:Yosemite+Valley+Lodge&amp;output=embed" data-title="Day 3: San Francisco to Yosemite Valley" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=San+Francisco%2C+CA&amp;destination=Yosemite+Valley+Lodge&amp;waypoints=Tunnel%20View%2C%20Yosemite"><iframe class="gmap" src="https://maps.google.com/maps?saddr=San+Francisco%2C+CA&amp;daddr=Tunnel+View%2C+Yosemite+to:Yosemite+Valley+Lodge&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 3: San Francisco to Yosemite Valley" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=San+Francisco%2C+CA&amp;destination=Yosemite+Valley+Lodge&amp;waypoints=Tunnel%20View%2C%20Yosemite" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
+    <div class="body">
+      <div class="daytag"><span class="num">Day 3</span><span class="date">Fri, Mar 26</span></div>
+      <h3>Drive to Yosemite Valley</h3>
+      <div class="stops"><div class="stop"><h4>The drive</h4><div class="meta"><span>~4–4.5 hrs</span><span>One long day</span></div><p>Through the East Bay and the Central Valley, then up into the foothills. This is the only long drive of the trip. Leave by mid-morning, fill up before the foothills, and agree on a lunch stop so the two cars stay together.</p></div><div class="stop"><h4>Tunnel View</h4><div class="meta"><span>15–30 min</span><span>Short detour</span></div><p>From the Valley floor it is about 10 minutes up Wawona Road to the famous first look: El Capitan, Bridalveil Fall and Half Dome. Late afternoon light is lovely.</p></div><div class="stop"><h4>Bridalveil Fall</h4><div class="meta"><span>~20–30 min</span><span>About 0.5 mi round trip</span><span>Easy, paved</span></div><p>A short paved walk to the base of a 620-foot fall that is usually strong with spring snowmelt. Expect spray, so bring rain shells.</p></div></div>
+      <span class="drive">Drive: SF to Yosemite Valley about 4 to 4.5 hrs</span>
+      <div class="swap">Overnight: Yosemite Valley (night 1 of 3)</div>
+    </div>
+  </article>
+  <article class="day" id="b-d4">
+    <div class="photos one"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yosemite_falls_winter_2010.JPG?width=960" alt="Yosemite Falls" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Yosemite Falls · <a href="https://commons.wikimedia.org/wiki/File:Yosemite_falls_winter_2010.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure></div>
+    <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=Yosemite+Valley+Lodge&amp;daddr=Lower+Yosemite+Fall+Trailhead+to:Cook%27s+Meadow%2C+Yosemite+to:Yosemite+Valley+Visitor+Center&amp;output=embed" data-title="Day 4: Around the Valley floor" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Yosemite+Valley+Lodge&amp;destination=Yosemite+Valley+Visitor+Center&amp;waypoints=Lower%20Yosemite%20Fall%20Trailhead%7CCook%27s%20Meadow%2C%20Yosemite"><iframe class="gmap" src="https://maps.google.com/maps?saddr=Yosemite+Valley+Lodge&amp;daddr=Lower+Yosemite+Fall+Trailhead+to:Cook%27s+Meadow%2C+Yosemite+to:Yosemite+Valley+Visitor+Center&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 4: Around the Valley floor" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Yosemite+Valley+Lodge&amp;destination=Yosemite+Valley+Visitor+Center&amp;waypoints=Lower%20Yosemite%20Fall%20Trailhead%7CCook%27s%20Meadow%2C%20Yosemite" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
+    <div class="body">
+      <div class="daytag"><span class="num">Day 4</span><span class="date">Sat, Mar 27</span></div>
+      <h3>Yosemite Valley day</h3>
+      <div class="stops"><div class="stop"><h4>Lower Yosemite Fall</h4><div class="meta"><span>~30 min</span><span>About 1 mi loop</span><span>Flat, paved</span></div><p>Walkable from Yosemite Valley Lodge. The loop goes to the base of the lower fall, part of the tallest waterfall in North America (2,425 feet in three drops). Late March through May is usually when it runs best.</p></div><div class="stop"><h4>Cook's Meadow</h4><div class="meta"><span>30–60 min</span><span>About 1 mi</span><span>Flat</span></div><p>A boardwalk loop across the meadow with wide views of Half Dome, Yosemite Falls and Sentinel Rock.</p></div><div class="stop"><h4>Visitor center and Junior Ranger</h4><div class="meta"><span>1–2 hrs</span></div><p>The Valley visitor center has exhibits and a film, and the kids can pick up Junior Ranger booklets. The Ansel Adams Gallery is next door. The free Valley shuttle means you can leave the cars parked all day.</p></div></div>
+      <span class="drive">Drive: none needed; walk or take the free Valley shuttle</span>
+      <div class="swap">Overnight: Yosemite Valley (night 2 of 3)</div>
+    </div>
+  </article>
+  <article class="day" id="b-d5">
+    <div class="photos one"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Half_Dome_with_Eastern_Yosemite_Valley_(50MP).jpg?width=960" alt="Half Dome" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Half Dome and the eastern Valley · <a href="https://commons.wikimedia.org/wiki/File:Half_Dome_with_Eastern_Yosemite_Valley_(50MP).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure></div>
+    <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=Yosemite+Valley+Lodge&amp;daddr=Mirror+Lake+Trailhead%2C+Yosemite+to:Happy+Isles%2C+Yosemite&amp;output=embed" data-title="Day 5: Mirror Lake and Happy Isles" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Yosemite+Valley+Lodge&amp;destination=Happy+Isles%2C+Yosemite&amp;waypoints=Mirror%20Lake%20Trailhead%2C%20Yosemite"><iframe class="gmap" src="https://maps.google.com/maps?saddr=Yosemite+Valley+Lodge&amp;daddr=Mirror+Lake+Trailhead%2C+Yosemite+to:Happy+Isles%2C+Yosemite&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 5: Mirror Lake and Happy Isles" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Yosemite+Valley+Lodge&amp;destination=Happy+Isles%2C+Yosemite&amp;waypoints=Mirror%20Lake%20Trailhead%2C%20Yosemite" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
+    <div class="body">
+      <div class="daytag"><span class="num">Day 5</span><span class="date">Sun, Mar 28 · Easter</span></div>
+      <h3>Easter in the Valley</h3>
+      <div class="stops"><div class="stop"><h4>Mirror Lake</h4><div class="meta"><span>1.5–2 hrs</span><span>About 2 mi round trip</span><span>Mostly flat</span></div><p>A gentle walk to a seasonal lake below Half Dome. In spring it usually has water and reflections.</p></div><div class="stop"><h4>Vernal Fall footbridge</h4><div class="meta"><span>1–1.5 hrs</span><span>About 1.6 mi round trip</span><span>Paved but steep</span></div><p>From Happy Isles, a paved but steep climb to a bridge with a view of Vernal Fall. Turn back at the bridge with younger kids.</p></div><div class="stop"><h4>Easter brunch</h4><div class="meta"><span>Reserve ahead</span></div><p>The grand dining room at the Ahwahnee hotel is a classic spot for a holiday meal. Book well ahead for nine. A ranger walk or an afternoon at the hotel are good alternatives.</p></div></div>
+      <span class="drive">Drive: none needed; Valley shuttle</span>
+      <div class="swap">Overnight: Yosemite Valley (night 3 of 3)</div>
+    </div>
+  </article>
+  <article class="day" id="b-d6">
+    <div class="photos one"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grizzly_Giant_in_Yosemite_July_2023.jpg?width=960" alt="Mariposa Grove" loading="lazy" onload="photoLoaded(this)" onerror="this.closest('figure').classList.add('empty')"><figcaption>Grizzly Giant, Mariposa Grove · <a href="https://commons.wikimedia.org/wiki/File:Grizzly_Giant_in_Yosemite_July_2023.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure></div>
+    <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=Yosemite+Valley+Lodge&amp;daddr=Mariposa+Grove+Welcome+Plaza+to:Tenaya+Lodge+at+Yosemite&amp;output=embed" data-title="Day 6: Yosemite Valley to Mariposa Grove and Fish Camp" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Yosemite+Valley+Lodge&amp;destination=Tenaya+Lodge+at+Yosemite&amp;waypoints=Mariposa%20Grove%20Welcome%20Plaza"><iframe class="gmap" src="https://maps.google.com/maps?saddr=Yosemite+Valley+Lodge&amp;daddr=Mariposa+Grove+Welcome+Plaza+to:Tenaya+Lodge+at+Yosemite&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 6: Yosemite Valley to Mariposa Grove and Fish Camp" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Yosemite+Valley+Lodge&amp;destination=Tenaya+Lodge+at+Yosemite&amp;waypoints=Mariposa%20Grove%20Welcome%20Plaza" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
+    <div class="body">
+      <div class="daytag"><span class="num">Day 6</span><span class="date">Mon, Mar 29</span></div>
+      <h3>Mariposa Grove of giant sequoias</h3>
+      <div class="stops"><div class="stop"><h4>Short drive south</h4><div class="meta"><span>~1–1.25 hrs</span><span>Via Wawona Road</span></div><p>Pack up after breakfast and drive south past Tunnel View one more time.</p></div><div class="stop"><h4>Mariposa Grove</h4><div class="meta"><span>Half day</span><span>About 2 mi each way plus loops</span><span>Access depends on snow</span></div><p>More than 500 mature giant sequoias, including the Grizzly Giant and the California Tunnel Tree. The shuttle from the welcome plaza does not start until mid-April, so plan to walk about 2 miles each way. Bring water and snacks, and expect snow on shady trails.</p></div><div class="stop"><h4>Check in at Fish Camp</h4><div class="meta"><span>Pool for the kids</span></div><p>Tenaya Lodge is about 10 minutes from the grove and has pools and kids' activities, which helps after a long walk.</p></div></div>
+      <span class="drive">Drive: Valley to Mariposa Grove about 1 to 1.25 hrs · grove to Fish Camp about 10 min</span>
+      <div class="swap">Overnight: Fish Camp (night 1 of 2)</div>
+    </div>
+  </article>
+  <article class="day" id="b-d7">
+    
+    <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=Tenaya+Lodge+at+Yosemite&amp;daddr=Pioneer+Yosemite+History+Center%2C+Wawona&amp;output=embed" data-title="Day 7: Fish Camp and Wawona" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Tenaya+Lodge+at+Yosemite&amp;destination=Pioneer+Yosemite+History+Center%2C+Wawona"><iframe class="gmap" src="https://maps.google.com/maps?saddr=Tenaya+Lodge+at+Yosemite&amp;daddr=Pioneer+Yosemite+History+Center%2C+Wawona&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 7: Fish Camp and Wawona" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Tenaya+Lodge+at+Yosemite&amp;destination=Pioneer+Yosemite+History+Center%2C+Wawona" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
+    <div class="body">
+      <div class="daytag"><span class="num">Day 7</span><span class="date">Tue, Mar 30</span></div>
+      <h3>Easy day near Fish Camp</h3>
+      <div class="stops"><div class="stop"><h4>Pioneer Yosemite History Center</h4><div class="meta"><span>1 hr</span><span>Self-guided</span></div><p>In Wawona, about 25 minutes away: historic cabins, a covered bridge and old stagecoaches beside the river. Pair it with lunch at the Wawona area.</p></div><div class="stop"><h4>Snow play, if there's snow</h4><div class="meta"><span>Half day</span><span>Check first</span></div><p>Badger Pass, Yosemite's small ski area about an hour away, sometimes runs into late March or early April with sledding-style tubing and lessons. Check whether it is still open before you go.</p></div><div class="stop"><h4>Or do nothing</h4><div class="meta"><span>Rest day</span></div><p>Pool, games and an early dinner before an early start tomorrow.</p></div></div>
+      <span class="drive">Drive: optional, 25 min to 1 hr each way</span>
+      <div class="swap">Overnight: Fish Camp (night 2 of 2)</div>
+    </div>
+  </article>
+  <article class="day" id="b-d8">
+    
+    <div class="mapbox"><div class="gmapbox" data-src="https://maps.google.com/maps?saddr=Tenaya+Lodge+at+Yosemite&amp;daddr=Fresno+Yosemite+International+Airport&amp;output=embed" data-title="Day 8: Fish Camp to Fresno airport" data-link="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Tenaya+Lodge+at+Yosemite&amp;destination=Fresno+Yosemite+International+Airport"><iframe class="gmap" src="https://maps.google.com/maps?saddr=Tenaya+Lodge+at+Yosemite&amp;daddr=Fresno+Yosemite+International+Airport&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Day 8: Fish Camp to Fresno airport" allowfullscreen></iframe></div><div class="maplinks"><button type="button" class="mapexpand">Expand map</button><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Tenaya+Lodge+at+Yosemite&amp;destination=Fresno+Yosemite+International+Airport" target="_blank" rel="noopener">Open in Google Maps ↗</a><span>Routes are Google's suggestion; check road closures before you drive.</span></div></div>
+    <div class="body">
+      <div class="daytag"><span class="num">Day 8</span><span class="date">Wed, Mar 31</span></div>
+      <h3>Fly home from Fresno</h3>
+      <div class="stops"><div class="stop"><h4>Early drive to FAT</h4><div class="meta"><span>~1.25 hrs</span><span>Leave by about 6:15am</span></div><p>United to Denver leaves at 9:14am and Delta to Detroit at 9:45am, so aim to reach the airport around 7:30am to return two cars and check bags. If that start is too early, look at later flights or switch the last night to Fresno.</p></div></div>
+      <span class="drive">Drive: Fish Camp to FAT about 1.25 hrs</span>
+      <div class="swap">Overnight: Home</div>
+    </div>
+  </article>
+</section>
+
+<section id="b-drives">
+  <h2>Driving times at a glance</h2>
+  <p class="lede">Approximate, without traffic. Add time for park roads and for two cars traveling together.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Day</th><th>Route</th><th>Time</th><th>Overnight</th></tr></thead>
+    <tbody>
+      <tr><td class="t">1 · Wed</td><td>SFO to San Francisco</td><td class="t">25 min</td><td>San Francisco or Marin</td></tr>
+      <tr><td class="t">2 · Thu</td><td>Round trip to Muir Woods</td><td class="t">~1.5 hrs</td><td>Same</td></tr>
+      <tr><td class="t">3 · Fri</td><td>San Francisco → Yosemite Valley</td><td class="t">4–4.5 hrs</td><td>Yosemite Valley</td></tr>
+      <tr><td class="t">4 · Sat</td><td>Valley shuttle</td><td class="t">None</td><td>Same</td></tr>
+      <tr><td class="t">5 · Sun</td><td>Valley shuttle</td><td class="t">None</td><td>Same</td></tr>
+      <tr><td class="t">6 · Mon</td><td>Valley → Mariposa Grove → Fish Camp</td><td class="t">~1.25 hrs</td><td>Fish Camp</td></tr>
+      <tr><td class="t">7 · Tue</td><td>Optional: Wawona or Badger Pass</td><td class="t">0–2 hrs</td><td>Same</td></tr>
+      <tr><td class="t">8 · Wed</td><td>Fish Camp → Fresno airport</td><td class="t">~1.25 hrs</td><td>Home</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="b-spring">
+  <h2>Late March reality check</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Likely closed or limited</h3>
+      <ul>
+        <li>Glacier Point Road and Tioga Road</li>
+        <li>Mariposa Grove shuttle (walk in from the welcome plaza)</li>
+        <li>Badger Pass may have closed for the season</li>
+        <li>Some Valley trails icy or muddy</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Book or check early</h3>
+      <ul>
+        <li><a href="https://www.travelyosemite.com/lodging/yosemite-valley-lodge/" target="_blank" rel="noopener">Yosemite Valley Lodge</a> for Fri–Sun, Mar 26–28 (Easter weekend)</li>
+        <li><a href="https://www.tenayalodge.com/" target="_blank" rel="noopener">Tenaya Lodge</a> for Mon–Tue, Mar 29–30</li>
+        <li><a href="https://www.nps.gov/muwo/planyourvisit/reservations.htm" target="_blank" rel="noopener">Muir Woods</a> parking or shuttle for 9 people</li>
+        <li>Two one-way rental cars, SFO to Fresno</li>
+        <li><a href="https://www.nps.gov/yose/planyourvisit/conditions.htm" target="_blank" rel="noopener">Yosemite road conditions</a> and chain rules the week before</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Pack for</h3>
+      <ul>
+        <li>Layers, rain shells and warm hats</li>
+        <li>Waterproof shoes with grip</li>
+        <li>Swimsuits for the Fish Camp pool</li>
+        <li>Offline maps. Cell service is spotty</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Why this works in spring</h3>
+      <ul>
+        <li>Waterfalls near peak flow</li>
+        <li>Fewer crowds than summer</li>
+        <li>Most time spent walking, not driving</li>
+        <li>Fewer hotel changes for nine people</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
 <footer><div class="wrap">
   School dates from the AAPS 2026–27 calendar; the Denver dates are as you described them, so confirm both. Fares from Kayak searches on Oct 25, 2026. Photos are from Wikimedia Commons under their respective free licenses. Drive times are estimates, so check park road conditions before you go.
 </div></footer>
-
-
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image">
   <button class="x" aria-label="Close">&times;</button><button class="prev" aria-label="Previous">&#8249;</button><button class="next" aria-label="Next">&#8250;</button>
   <div class="stage"></div><div class="cap"></div>
@@ -412,11 +659,23 @@ function photoLoaded(i){i.classList.add("loaded");var f=i.parentNode;if(f&&i.nat
   }
   function open(i){cur=i;lastFocus=document.activeElement;show();lb.classList.add("open");document.body.style.overflow="hidden";lb.querySelector(".x").focus()}
   function close(){lb.classList.remove("open");stage.innerHTML="";document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
-  function step(d){cur=(cur+d+els.length)%els.length;while(els[cur].classList.contains("empty")){cur=(cur+d+els.length)%els.length}show()}
+  function step(d){cur=(cur+d+els.length)%els.length;while(els[cur].classList.contains("empty")||els[cur].closest("[hidden]")){cur=(cur+d+els.length)%els.length}show()}
   lb.querySelector(".x").onclick=close;lb.querySelector(".prev").onclick=function(){step(-1)};lb.querySelector(".next").onclick=function(){step(1)};
   lb.addEventListener("click",function(e){if(e.target===lb||e.target===stage)close()});
   document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;
     if(e.key==="Escape")close();else if(e.key==="ArrowLeft")step(-1);else if(e.key==="ArrowRight")step(1)});
+})();
+</script>
+<script>
+(function(){
+  var tabs=[document.getElementById("tab-a"),document.getElementById("tab-b")];
+  function select(t,push){tabs.forEach(function(x){var on=x===t;x.setAttribute("aria-selected",on?"true":"false");x.tabIndex=on?0:-1;
+    document.getElementById(x.getAttribute("aria-controls")).hidden=!on;});
+    if(push){try{history.replaceState(null,"",t.id==="tab-b"?"#simpler":"#original")}catch(e){}}}
+  tabs.forEach(function(t,i){t.addEventListener("click",function(){select(t,true);t.scrollIntoView({block:"start"})});
+    t.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var n=tabs[1-i];select(n,true);n.focus()}})});
+  var h=location.hash;
+  if(h==="#simpler"||h.indexOf("#b-")===0){select(tabs[1],false);var el=h.indexOf("#b-")===0&&document.querySelector(h);if(el)setTimeout(function(){el.scrollIntoView()},0)}
 })();
 </script>
 </body>
